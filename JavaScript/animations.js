@@ -17,21 +17,21 @@ export function motion() {
     addEventListener('keydown', finish, { once: true });
     addEventListener('scroll', finish, { once: true, passive: true });
   }
-  // Cada item volta a deslizar quando reaparece, nos dois sentidos da rolagem.
+  // Na volta, os itens de baixo entram primeiro pela borda superior.
+  let previousY = scrollY;
   const observer = new IntersectionObserver(
     (entries) => {
+      if (scrollY < previousY) entries.reverse();
+      previousY = scrollY;
       let order = 0;
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) {
-          target.style.setProperty('--delay', Math.min(order++, 4) * 55 + 'ms');
+          target.style.setProperty('--delay', Math.min(order++, 4) * 40 + 'ms');
         }
-        target.classList.toggle('slide', isIntersecting);
+        target.classList.toggle('helix', isIntersecting);
       }
     },
-    {
-      // A margem lateral mantém o item observado durante o deslocamento de uma largura.
-      rootMargin: '-64px 100% 0px',
-    },
+    { rootMargin: '-64px 0px 0px' },
   );
   document
     .querySelectorAll('[data-reveal], .networks a, .own .links')

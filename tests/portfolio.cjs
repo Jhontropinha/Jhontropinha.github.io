@@ -195,44 +195,67 @@ async function run(browser) {
   await page.goto(base + '?motion');
   await page.click('.intro', { force: true, timeout: 2000 });
   await page.waitForSelector('.intro', { state: 'hidden' });
-  // Verifica o deslocamento real, a ordem, a reentrada e a preferência de movimento.
+  // Verifica o giro no eixo vertical, a ordem, a reentrada e a preferência de movimento.
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     const projects = page.locator('#projetos');
     for (const away of ['#inicio', '#contato']) {
       await page.locator(away).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
-      await page.waitForSelector('#projetos h2.slide', { state: 'detached' });
+      await page.waitForSelector('#projetos h2.helix', { state: 'detached' });
       await projects.evaluate((e) => {
         // Captura o meio da animação mesmo quando o navegador de teste está sob carga.
         e.querySelector('h2').addEventListener(
           'animationstart',
           (event) => {
-            const animation = event.target.getAnimations().find((a) => a.animationName === 'cask-slide');
+            const animation = event.target.getAnimations().find((a) => a.animationName === 'cask-helix');
             animation.pause();
-            animation.currentTime = 300;
+            animation.currentTime = animation.effect.getTiming().delay + 150;
           },
           { once: true },
         );
         e.scrollIntoView({ behavior: 'instant' });
       });
-      await page.waitForSelector('#projetos h2.slide', { state: 'attached' });
+      await page.waitForSelector('#projetos h2.helix', { state: 'attached' });
       const delays = await projects.evaluate((e) =>
-        [...e.querySelectorAll('.slide')]
+        [...e.querySelectorAll('.helix')]
           .slice(0, 3)
           .map((el) => parseFloat(getComputedStyle(el).animationDelay)),
       );
-      assert.ok(delays[2] > delays[1] && delays[1] > delays[0]);
-      const name = await projects.locator('h2').evaluate((el) => getComputedStyle(el).animationName);
-      assert.equal(name, 'cask-slide');
+      if (away === '#contato') delays.reverse();
+      assert.ok(delays[2] > delays[1] && delays[1] > delays[0], String(delays));
       await page.waitForFunction(
-        () => parseFloat(getComputedStyle(document.querySelector('#projetos h2')).translate) > 0,
+        () =>
+          document
+            .querySelector('#projetos h2')
+            .getAnimations()
+            .some((a) => a.playState === 'paused'),
         null,
         { timeout: 5000 },
       );
+      const angles = await projects.locator('h2').evaluate((el) => {
+        const [animation] = el.getAnimations();
+        return [40, 150, 320].map((ms) => {
+          animation.currentTime = animation.effect.getTiming().delay + ms;
+          const { width, height } = el.getBoundingClientRect();
+          const first = document.createRange();
+          first.setStart(el.firstChild, 0);
+          first.setEnd(el.firstChild, 1);
+          return {
+            width: width / el.offsetWidth,
+            height: height / el.offsetHeight,
+            letter: first.getBoundingClientRect().x,
+          };
+        });
+      });
+      // A primeira letra começa à direita, passa pelo centro e termina à esquerda.
+      const [back, edge, front] = angles;
+      assert.ok(back.width > 0.8 && edge.width < 0.04 && front.width > 0.8, JSON.stringify(angles));
+      assert.ok(back.letter > edge.letter && edge.letter > front.letter, JSON.stringify(angles));
+      assert.ok(angles.every((a) => Math.abs(a.height - 1) < 0.03));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await projects.locator('h2').evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
       await page.waitForFunction(
-        () => getComputedStyle(document.querySelector('#projetos h2')).translate === 'none',
+        () => getComputedStyle(document.querySelector('#projetos h2')).rotate === 'none',
       );
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }
