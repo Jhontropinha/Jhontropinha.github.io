@@ -27,7 +27,7 @@ HTML5, CSS, JavaScript modular, SVG, Manrope, Lucide, Simple Icons e API REST do
 
 A introdução com o monograma JM pode ser pulada. No computador e no celular, títulos, parágrafos e cartões giram em sequência em torno do eixo vertical ao entrar na tela. É uma adaptação do efeito Helix do [Cask 3](https://chariz.com/get/cask-3) que acompanha a rolagem nos dois sentidos.
 
-A rolagem também move as linhas de fundo e transforma a frase “O futuro da IA é Glorioso!”. Os controles reagem ao ponteiro e a faixa de tecnologias pode ser pausada. A página respeita a preferência por movimento reduzido.
+Os quatro sinais de “+” orbitam a foto em loop contínuo enquanto os anéis giram em sentidos opostos. A rolagem move as linhas de fundo e transforma a frase “O futuro da IA é Glorioso!”. Os controles reagem ao ponteiro e a faixa de tecnologias pode ser pausada. A página respeita a preferência por movimento reduzido.
 
 ## Estrutura
 

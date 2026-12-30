@@ -76,6 +76,10 @@ async function run(browser) {
   assert.ok(await page.isHidden('.intro'));
   assert.ok(await page.isHidden('.pause'));
   assert.equal(
+    await page.locator('.orbit').evaluate((el) => el.getAnimations({ subtree: true }).length),
+    0,
+  );
+  assert.equal(
     (await page.textContent('.manifesto h2')).trim().replace(/\s+/g, ' '),
     'O futuro da IA é Glorioso!',
   );
@@ -195,6 +199,30 @@ async function run(browser) {
   await page.goto(base + '?motion');
   await page.click('.intro', { force: true, timeout: 2000 });
   await page.waitForSelector('.intro', { state: 'hidden' });
+  const orbit = page.locator('.orbit');
+  assert.equal(await orbit.locator('i').count(), 4);
+  assert.equal(await page.locator('.portrait button').count(), 0);
+  assert.ok(
+    await orbit.evaluate((el) =>
+      [
+        getComputedStyle(el),
+        getComputedStyle(el, '::before'),
+        ...Array.from(el.children, (child) => getComputedStyle(child)),
+      ].every(
+        (style) =>
+          style.animationPlayState === 'running' && style.animationIterationCount === 'infinite',
+      ),
+    ),
+  );
+  const photo = await page.locator('.photo img').boundingBox();
+  const marker = orbit.locator('i').first();
+  const start = await marker.boundingBox();
+  await page.waitForFunction(
+    (x) => Math.abs(document.querySelector('.orbit i').getBoundingClientRect().x - x) > 2,
+    start.x,
+  );
+  assert.ok(Math.abs((await marker.boundingBox()).width - start.width) < 0.1);
+  assert.deepEqual(await page.locator('.photo img').boundingBox(), photo);
   // Verifica o giro no eixo vertical, a ordem, a reentrada e a preferência de movimento.
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });

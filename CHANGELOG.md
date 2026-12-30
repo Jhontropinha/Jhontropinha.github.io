@@ -5,6 +5,7 @@
 Etapa interna do portfólio pessoal de Jonatha Maicon.
 
 - Criei a identidade JM e a composição com o retrato do GitHub, fundo escuro e ouro.
+- Animei os anéis e os quatro sinais de “+” ao redor do retrato em loop contínuo.
 - Implementei navegação responsiva, apresentação pessoal, manifesto, projetos, skills, tecnologias e contato.
 - Adicionei filtros, materiais dos projetos, estatísticas públicas, cache e seleção de repositórios com exclusões.
 - Separei a UI Optical Precision, meu experimento pessoal, das demais skills que utilizo.

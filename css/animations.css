@@ -145,6 +145,25 @@ a:hover,
   .enter .portrait {
     animation: focus 0.8s 0.5s var(--ease) both;
   }
+  @keyframes orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .orbit {
+    --period: 48s;
+    animation: orbit var(--period) linear infinite;
+  }
+  /* Compensa o giro do anel para os sinais de + ficarem sempre na vertical. */
+  .orbit i {
+    animation: orbit var(--period) linear infinite reverse;
+  }
+  .orbit::before {
+    animation: orbit 30s linear infinite reverse;
+  }
+  .ticks {
+    animation: orbit 96s linear infinite reverse;
+  }
   .ready :is([data-reveal], .networks a, .own .links):not(.helix):not(:focus-within) {
     opacity: 0;
   }
