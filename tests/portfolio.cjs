@@ -58,7 +58,7 @@ async function run(browser) {
   assert.equal(await page.textContent('#repos'), '19');
   assert.equal(await page.textContent('#HabitFlow .star span'), '12');
   assert.equal(await page.textContent('#HabitFlow .release'), 'Releases · v3.2.1');
-  assert.equal(await page.locator('.projects article').count(), 5);
+  assert.equal(await page.locator('.projects article').count(), 6);
   assert.equal(
     await page.evaluate(() =>
       /ai.?(wrapped)|unlisted/i.test(document.body.innerText + JSON.stringify(localStorage)),
@@ -132,6 +132,19 @@ async function run(browser) {
     assert.equal(await page.locator('.projects article:visible').count(), 2);
     await page.click('.filters button:text("Web")');
     assert.equal(await page.locator('.projects article:visible').count(), 3);
+    await page.click('.filters button:text("UX/UI")');
+    const prototype = page.locator('.projects article:visible');
+    assert.equal(await prototype.locator('h3').textContent(), 'Reconecta IA');
+    assert.match(await prototype.innerText(), /Jonatha Maicon e Luiz Braga/);
+    assert.doesNotMatch(await prototype.innerText(), /undefined/);
+    assert.equal(
+      await prototype.locator('.tech a').getAttribute('href'),
+      'https://github.com/LuizBraga321',
+    );
+    assert.equal(
+      await prototype.locator('.links a').getAttribute('href'),
+      'https://name-pants-68202641.figma.site/',
+    );
     await page.click('.filters button:text("Todos")');
     if (width === 390 || width === 1440) {
       const cards = await page.locator('.skill').all();
@@ -194,7 +207,7 @@ async function run(browser) {
   await page.waitForFunction(() => localStorage.getItem('jm:retry'));
   assert.equal(await page.textContent('#followers'), '9');
   assert.equal(await page.textContent('#TheXerex .release'), 'Releases · v2.0.0');
-  assert.equal(await page.locator('.projects article').count(), 5);
+  assert.equal(await page.locator('.projects article').count(), 6);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(base + '?motion');
   await page.click('.intro', { force: true, timeout: 2000 });

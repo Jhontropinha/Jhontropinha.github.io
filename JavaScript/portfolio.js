@@ -64,6 +64,19 @@ export const projects = [
     video: 'https://github.com/user-attachments/assets/21a798e2-f7ee-4819-a7a2-7f9244463133',
   },
   {
+    name: 'Reconecta IA',
+    image: 'reconecta-ia',
+    imageWidth: 1280,
+    alt: 'Reconecta IA com as telas de entrada e de doação de equipamentos em dois celulares',
+    category: 'UX/UI',
+    status: 'Protótipo',
+    description:
+      'O protótipo aproxima quem tem equipamentos sem uso de instituições e comunidades que precisam deles. A proposta une sustentabilidade e inclusão digital.',
+    tech: ['Figma'],
+    collaborator: { name: 'Luiz Braga', url: 'https://github.com/LuizBraga321' },
+    prototype: 'https://name-pants-68202641.figma.site/',
+  },
+  {
     name: 'NuvemGold',
     repo: 'NuvemGold',
     alt: 'Logotipo do catálogo NuvemGold',

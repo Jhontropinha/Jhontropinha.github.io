@@ -557,6 +557,10 @@ footer {
   font-size: 0.9rem;
   color: var(--muted);
 }
+.tech a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 .links {
   margin-top: auto;
   padding-top: 1.5rem;
@@ -660,7 +664,7 @@ footer a {
   padding: 0.65rem 0;
 }
 @media (min-width: 45.01rem) {
-  .projects article:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) {
+  .projects article:nth-last-child(1 of :not([hidden])):nth-child(2n+3 of :not([hidden])) {
     grid-column: 1/-1;
     display: grid;
     grid-template-columns: 45% 1fr;

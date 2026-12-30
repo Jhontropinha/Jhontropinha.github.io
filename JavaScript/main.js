@@ -18,15 +18,15 @@ function projectCard(p) {
   const sizes =
     p.repo === 'NuvemGold'
       ? ''
-      : `srcset="${image}-640.webp 640w, ${image}.webp 1050w" sizes="(max-width: 45rem) 88vw, (max-width: 100rem) 43vw, 680px"`;
+      : `srcset="${image}-640.webp 640w, ${image}.webp ${p.imageWidth || 1050}w" sizes="(max-width: 45rem) 88vw, (max-width: 100rem) 43vw, 680px"`;
   const repo = p.repo && github + '/' + p.repo;
   return `<article class="card" data-reveal data-category="${p.category}" id="${p.repo || p.image}">
  <div class="cover"><img src="${image}.webp" ${sizes} alt="${p.alt}" width="960" height="540" loading="lazy"></div>
- <div class="tag">${p.category} / ${p.status}${!repo ? ' · ' + p.version : ''}</div>
+ <div class="tag">${p.category} / ${p.status}${!repo && p.version ? ' · ' + p.version : ''}</div>
  <div class="card-head"><h3>${p.name}</h3>${repo ? `<div class="star">${icon('star')}<span>${p.stars}</span><span class="sr">estrelas</span></div>` : ''}</div>
  <p>${p.description}</p>
- <div class="tech">${p.tech.join(' · ')}</div>
- <div class="links">${link(p.demo, 'Demonstração')}${link(repo, 'GitHub')}${link(p.video, 'Vídeo')}${repo ? releases(repo, p.version) : ''}</div></article>`;
+ <div class="tech">${p.tech.join(' · ')}${p.collaborator ? ` · Por Jonatha Maicon e <a href="${p.collaborator.url}" ${external}>${p.collaborator.name}</a>` : ''}</div>
+ <div class="links">${link(p.prototype, 'Acessar protótipo')}${link(p.demo, 'Demonstração')}${link(repo, 'GitHub')}${link(p.video, 'Vídeo')}${repo ? releases(repo, p.version) : ''}</div></article>`;
 }
 
 function skillCard(s, featured = false) {
