@@ -265,7 +265,7 @@ async function run(browser) {
       const frames = await projects.locator('h2').evaluate((el) => {
         const [animation] = el.getAnimations();
         const { delay } = animation.effect.getTiming();
-        return [0, 250, 499].map((ms) => {
+        return [0, 200, 399].map((ms) => {
           animation.currentTime = delay + ms;
           const { width, height, y } = el.getBoundingClientRect();
           return { width, height: height / el.offsetHeight, center: y + height / 2 };
@@ -286,7 +286,7 @@ async function run(browser) {
           const style = getComputedStyle(el);
           return [style.animationDuration, style.animationTimingFunction];
         }),
-        ['0.5s', 'ease-out'],
+        ['0.4s', 'ease-out'],
       );
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await projects.locator('h2').evaluate((el) => el.getAnimations().forEach((a) => a.finish()));

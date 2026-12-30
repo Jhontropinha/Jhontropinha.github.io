@@ -25,7 +25,7 @@ HTML5, CSS, JavaScript modular, SVG, Manrope, Lucide, Simple Icons e API REST do
 
 ## Animações
 
-A introdução com o monograma JM pode ser pulada. No computador e no celular, títulos, parágrafos e cartões se expandem verticalmente de 1% até a altura natural em 500 ms com desaceleração suave ao entrar na tela. É uma adaptação do efeito Stretch do [Cask 3](https://github.com/ryannair05/Cask-3) que acompanha a rolagem nos dois sentidos.
+A introdução com o monograma JM pode ser pulada. No computador e no celular, títulos, parágrafos e cartões se expandem verticalmente de 1% até a altura natural em 400 ms com desaceleração suave ao entrar na tela. É uma adaptação do efeito Stretch do [Cask 3](https://github.com/ryannair05/Cask-3) que acompanha a rolagem nos dois sentidos.
 
 Os quatro sinais de “+” orbitam a foto em loop contínuo enquanto os anéis giram em sentidos opostos. A rolagem move as linhas de fundo e transforma a frase “O futuro da IA é Glorioso!”. Os controles reagem ao ponteiro e a faixa de tecnologias pode ser pausada. A página respeita a preferência por movimento reduzido.
 
