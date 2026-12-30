@@ -223,19 +223,21 @@ async function run(browser) {
   );
   assert.ok(Math.abs((await marker.boundingBox()).width - start.width) < 0.1);
   assert.deepEqual(await page.locator('.photo img').boundingBox(), photo);
-  // Verifica o giro no eixo vertical, a ordem, a reentrada e a preferência de movimento.
+  // Verifica a expansão vertical, a ordem, a reentrada e a preferência de movimento.
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     const projects = page.locator('#projetos');
     for (const away of ['#inicio', '#contato']) {
       await page.locator(away).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
-      await page.waitForSelector('#projetos h2.helix', { state: 'detached' });
+      await page.waitForSelector('#projetos h2.stretch', { state: 'detached' });
       await projects.evaluate((e) => {
         // Captura o meio da animação mesmo quando o navegador de teste está sob carga.
         e.querySelector('h2').addEventListener(
           'animationstart',
           (event) => {
-            const animation = event.target.getAnimations().find((a) => a.animationName === 'cask-helix');
+            const animation = event.target
+              .getAnimations()
+              .find((a) => a.animationName === 'cask-stretch');
             animation.pause();
             animation.currentTime = animation.effect.getTiming().delay + 150;
           },
@@ -243,9 +245,9 @@ async function run(browser) {
         );
         e.scrollIntoView({ behavior: 'instant' });
       });
-      await page.waitForSelector('#projetos h2.helix', { state: 'attached' });
+      await page.waitForSelector('#projetos h2.stretch', { state: 'attached' });
       const delays = await projects.evaluate((e) =>
-        [...e.querySelectorAll('.helix')]
+        [...e.querySelectorAll('.stretch')]
           .slice(0, 3)
           .map((el) => parseFloat(getComputedStyle(el).animationDelay)),
       );
@@ -260,30 +262,36 @@ async function run(browser) {
         null,
         { timeout: 5000 },
       );
-      const angles = await projects.locator('h2').evaluate((el) => {
+      const frames = await projects.locator('h2').evaluate((el) => {
         const [animation] = el.getAnimations();
-        return [40, 150, 320].map((ms) => {
-          animation.currentTime = animation.effect.getTiming().delay + ms;
-          const { width, height } = el.getBoundingClientRect();
-          const first = document.createRange();
-          first.setStart(el.firstChild, 0);
-          first.setEnd(el.firstChild, 1);
-          return {
-            width: width / el.offsetWidth,
-            height: height / el.offsetHeight,
-            letter: first.getBoundingClientRect().x,
-          };
+        const { delay } = animation.effect.getTiming();
+        return [0, 250, 499].map((ms) => {
+          animation.currentTime = delay + ms;
+          const { width, height, y } = el.getBoundingClientRect();
+          return { width, height: height / el.offsetHeight, center: y + height / 2 };
         });
       });
-      // A primeira letra começa à direita, passa pelo centro e termina à esquerda.
-      const [back, edge, front] = angles;
-      assert.ok(back.width > 0.8 && edge.width < 0.04 && front.width > 0.8, JSON.stringify(angles));
-      assert.ok(back.letter > edge.letter && edge.letter > front.letter, JSON.stringify(angles));
-      assert.ok(angles.every((a) => Math.abs(a.height - 1) < 0.03));
+      const [start, middle, end] = frames;
+      assert.ok(Math.abs(start.height - 0.01) < 0.002);
+      assert.ok(middle.height > 0.66 && middle.height < 0.72);
+      assert.ok(Math.abs(end.height - 1) < 0.02);
+      assert.ok(
+        frames.every(
+          (f) => Math.abs(f.width - end.width) < 0.5 && Math.abs(f.center - end.center) < 0.5,
+        ),
+        JSON.stringify(frames),
+      );
+      assert.deepEqual(
+        await projects.locator('h2').evaluate((el) => {
+          const style = getComputedStyle(el);
+          return [style.animationDuration, style.animationTimingFunction];
+        }),
+        ['0.5s', 'ease-out'],
+      );
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await projects.locator('h2').evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
       await page.waitForFunction(
-        () => getComputedStyle(document.querySelector('#projetos h2')).rotate === 'none',
+        () => getComputedStyle(document.querySelector('#projetos h2')).scale === 'none',
       );
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     }

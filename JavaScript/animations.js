@@ -24,11 +24,19 @@ export function motion() {
       if (scrollY < previousY) entries.reverse();
       previousY = scrollY;
       let order = 0;
-      for (const { target, isIntersecting } of entries) {
+      for (const {
+        target,
+        isIntersecting,
+        boundingClientRect: box,
+        intersectionRect: visible,
+      } of entries) {
         if (isIntersecting) {
+          // O centro da parte visível continua na tela mesmo com a altura reduzida a 1%.
+          const pivot = visible.top - box.top + visible.height / 2;
+          target.style.setProperty('--pivot', pivot + 'px');
           target.style.setProperty('--delay', Math.min(order++, 4) * 40 + 'ms');
         }
-        target.classList.toggle('helix', isIntersecting);
+        target.classList.toggle('stretch', isIntersecting);
       }
     },
     { rootMargin: '-64px 0px 0px' },
