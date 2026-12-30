@@ -1,0 +1,237 @@
+@media (max-width: 70rem) {
+  .frame {
+    width: 89%;
+  }
+  :root {
+    --header: 4.8rem;
+  }
+  .contact {
+    padding-inline: 1em;
+  }
+  .lower {
+    padding-bottom: 1.5rem;
+  }
+  .skills {
+    grid-template-columns: 1fr 1fr;
+  }
+  .skills .card:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 58rem) {
+  :root {
+    --header: 4.45rem;
+  }
+  .brand img {
+    width: 49px;
+  }
+  .toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    min-height: 46px;
+  }
+  .toggle:not([hidden]) + nav {
+    position: absolute;
+    top: 100%;
+    left: -6.18%;
+    right: -6.18%;
+    padding: 1.4rem 6.18% 2rem;
+    background: #0e0e0e;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: stretch;
+    font-size: 1rem;
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+  }
+  .toggle[aria-expanded='false']:not([hidden]) + nav {
+    display: none;
+  }
+  nav [aria-current]:not(.contact)::after {
+    display: none;
+  }
+  .contact {
+    position: static;
+  }
+  nav {
+    padding: 0;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .stage {
+    grid-template-columns: 50% 50%;
+    min-height: min(100svh, 50rem);
+  }
+  h1 {
+    font-size: 9.8vw;
+  }
+  .btn,
+  .icon {
+    min-height: 3rem;
+  }
+  .icon {
+    width: 3rem;
+  }
+  .actions {
+    gap: 0.6rem;
+  }
+  .actions .btn {
+    gap: 0.6rem;
+    padding-inline: 1.2rem;
+  }
+  .lower {
+    font-size: 0.66rem;
+    gap: 1rem;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .split br {
+    display: none;
+  }
+  .feature p {
+    max-width: 80%;
+  }
+  .manifesto {
+    min-height: 65svh;
+  }
+}
+@media (max-width: 45rem) {
+  .frame {
+    width: 88%;
+  }
+  .toggle:not([hidden]) + nav {
+    inset-inline: -6.82%;
+    padding-inline: 6.82%;
+  }
+  .stage {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+  }
+  .portrait {
+    order: -1;
+    width: min(78%, 34svh, 20rem);
+    margin: 1.9rem auto 0;
+  }
+  .lead {
+    text-align: center;
+    padding: 1.9rem 0 0;
+  }
+  .eyebrow {
+    font-size: 0.71rem;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .eyebrow::before,
+  .hero .eyebrow::after {
+    content: '';
+    height: 2px;
+    width: 2rem;
+    background: var(--gold);
+  }
+  .hero .eyebrow,
+  .actions {
+    justify-content: center;
+  }
+  h1 {
+    font-size: min(17.6vw, 5.5rem);
+  }
+  .bio {
+    margin: 1.2rem auto 1.45rem;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .actions .primary {
+    margin: 0;
+  }
+  .lower {
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 0.61rem;
+    padding: 0.5rem 0 1.4rem;
+    letter-spacing: 0.06em;
+    gap: 0.55rem;
+  }
+  .lower span,
+  .lower a {
+    gap: 0.3rem;
+  }
+  .lower svg,
+  .lower a svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .wave {
+    inset: 2% -40% 49% -45%;
+    opacity: 0.55;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .feature p {
+    max-width: none;
+  }
+  .feature::after {
+    display: none;
+  }
+  .heading {
+    gap: 0.5rem;
+  }
+  h2 {
+    font-size: min(10.35vw, 3.6rem);
+  }
+  .filters {
+    gap: 0.45rem;
+  }
+  .filters button {
+    font-size: 0.875rem;
+    padding: 0.45em 0.9em;
+  }
+  .split p:not(.eyebrow),
+  .card p {
+    font-size: 1rem;
+  }
+  footer > span {
+    width: 100%;
+  }
+}
+@media (max-width: 23rem) {
+  .lower span {
+    display: none;
+  }
+}
+@media (max-width: 45rem) and (max-height: 800px) {
+  .portrait {
+    width: min(68%, 31svh);
+    margin-top: 1.2rem;
+  }
+  .lead {
+    padding-top: 1.4rem;
+  }
+  .bio {
+    margin: 0.95rem auto 1.2rem;
+  }
+  .lower {
+    margin-top: 0.65rem;
+    padding: 0 0 0.65rem;
+  }
+}
+@media (max-width: 58rem) and (scripting: none) {
+  header {
+    position: relative;
+  }
+  .bar {
+    height: auto;
+    display: block;
+    padding-block: 1rem;
+  }
+  .stage {
+    padding-top: 0;
+  }
+}

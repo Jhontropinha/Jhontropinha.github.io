@@ -1,0 +1,239 @@
+// Inicie um servidor estático na raiz e execute com Playwright e @axe-core/playwright disponíveis.
+// Exemplo: python -m http.server 4173, depois node tests/portfolio.cjs chromium
+const assert = require('node:assert/strict');
+const playwright = require('playwright');
+const { AxeBuilder } = require('@axe-core/playwright');
+const base = process.env.BASE_URL || 'http://127.0.0.1:4173/';
+const engine = process.argv[2] || 'chromium';
+const sizes = [
+  [375, 740],
+  [390, 844],
+  [768, 1024],
+  [1024, 768],
+  [1440, 900],
+  [1920, 1080],
+];
+const optical = 'https://github.com/Jhontropinha/Ui-Optical-Precision';
+const destinations = [
+  optical,
+  optical,
+  'https://github.com/DietrichGebert/ponytail',
+  'https://github.com/elementalsouls/Claude-BugHunter',
+];
+
+async function run(browser) {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const errors = [];
+  const requests = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('response', (r) => {
+    if (r.url().startsWith(base) && !r.ok() && r.status() !== 304) errors.push(r.url());
+  });
+  page.on('console', (e) => {
+    if (e.type() === 'error') errors.push(e.text());
+  });
+  const api = 'https://api.github.com/**';
+  await context.route('https://github.com/**', (route) => route.fulfill({ body: 'GitHub' }));
+  await context.route(api, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    requests.push(path);
+    const repo = (name) => ({
+      owner: { login: 'Jhontropinha' },
+      name,
+      language: 'HTML',
+      stargazers_count: 12,
+    });
+    return route.fulfill({
+      json: path.endsWith('/repos')
+        ? [repo('AI-Wrapped'), repo('HabitFlow'), repo('unlisted')]
+        : path.endsWith('/releases')
+          ? [{ tag_name: 'v3.2.1' }]
+          : { login: 'Jhontropinha', followers: 47, public_repos: 19 },
+    });
+  });
+  await page.goto(base);
+  await page.waitForSelector('#HabitFlow .release');
+  assert.equal(await page.textContent('#followers'), '47');
+  assert.equal(await page.textContent('#repos'), '19');
+  assert.equal(await page.textContent('#HabitFlow .star span'), '12');
+  assert.equal(await page.textContent('#HabitFlow .release'), 'Releases · v3.2.1');
+  assert.equal(await page.locator('.projects article').count(), 5);
+  assert.equal(
+    await page.evaluate(() =>
+      /ai.?(wrapped)|unlisted/i.test(document.body.innerText + JSON.stringify(localStorage)),
+    ),
+    false,
+  );
+  assert.deepEqual(requests.toSorted(), [
+    '/repos/Jhontropinha/HabitFlow/releases',
+    '/users/Jhontropinha',
+    '/users/Jhontropinha/repos',
+  ]);
+  await page.reload();
+  assert.equal(requests.length, 3);
+  assert.equal(await page.textContent('#followers'), '47');
+  assert.ok(await page.isHidden('.intro'));
+  assert.ok(await page.isHidden('.pause'));
+  assert.equal(
+    (await page.textContent('.manifesto h2')).trim().replace(/\s+/g, ' '),
+    'O futuro da IA é Glorioso!',
+  );
+  assert.equal(
+    await page.evaluate(() =>
+      [...document.links]
+        .filter((l) => l.hash && l.origin === location.origin)
+        .every((l) => document.getElementById(l.hash.slice(1))),
+    ),
+    true,
+  );
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.images].map((img) => {
+        img.loading = 'eager';
+        return img.decode();
+      }),
+    );
+  });
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(
+      () => document.querySelector('.toggle').hidden === !matchMedia('(max-width:58rem)').matches,
+    );
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      String(width),
+    );
+    assert.ok(
+      await page.evaluate(() =>
+        [...document.querySelectorAll('.card,h1,h2,.actions,.bar')].every(
+          (e) => e.scrollWidth <= e.clientWidth + 1,
+        ),
+      ),
+      String(width),
+    );
+    if (width < 929) {
+      await page.click('.toggle');
+      await page.keyboard.press('Escape');
+      assert.ok(await page.isHidden('nav'));
+      await page.click('.toggle');
+    }
+    await page.click('nav a[href="#projetos"]');
+    await page.waitForSelector('nav [aria-current][href="#projetos"]', {
+      state: 'attached',
+      timeout: 3000,
+    });
+    await page.click('.filters button:text("Jogos")');
+    assert.equal(await page.locator('.projects article:visible').count(), 2);
+    await page.click('.filters button:text("Web")');
+    assert.equal(await page.locator('.projects article:visible').count(), 3);
+    await page.click('.filters button:text("Todos")');
+    if (width === 390 || width === 1440) {
+      const cards = await page.locator('.skill').all();
+      assert.equal(cards.length, 4);
+      for (const [i, card] of cards.entries()) {
+        assert.equal(await card.getAttribute('href'), destinations[i]);
+        assert.equal(await card.getAttribute('rel'), 'noopener noreferrer');
+        await card.scrollIntoViewIfNeeded();
+        assert.ok(
+          await card.evaluate((a) => {
+            const { x, y, width: w, height: h } = a.getBoundingClientRect();
+            return [
+              [10, 10],
+              [w - 10, 10],
+              [10, h - 10],
+              [w - 10, h - 10],
+              [w / 2, h / 2],
+            ].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('a') === a);
+          }),
+          destinations[i],
+        );
+        const popup = context.waitForEvent('page');
+        if (width === 390) await card.click({ position: { x: 15, y: 15 } });
+        else {
+          await card.focus();
+          await page.keyboard.press('Enter');
+        }
+        const target = await popup;
+        await target.waitForLoadState();
+        assert.equal(target.url(), destinations[i]);
+        await target.close();
+      }
+      if (engine === 'chromium') {
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze();
+        assert.deepEqual(
+          results.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+          [],
+        );
+      }
+    }
+    console.log(engine, width, 'OK');
+  }
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+  }
+  await page.evaluate(() => document.documentElement.style.removeProperty('font-size'));
+  await page.click('footer [href="#inicio"]');
+  await page.waitForFunction(() => scrollY === 0);
+  assert.deepEqual(errors, []);
+  await page.evaluate(() => localStorage.clear());
+  await context.unroute(api);
+  await context.route(api, (r) => r.fulfill({ status: 403, json: { message: 'rate limit' } }));
+  await page.reload();
+  await page.waitForFunction(() => localStorage.getItem('jm:retry'));
+  assert.equal(await page.textContent('#followers'), '9');
+  assert.equal(await page.textContent('#TheXerex .release'), 'Releases · v2.0.0');
+  assert.equal(await page.locator('.projects article').count(), 5);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(base + '?motion');
+  await page.click('.intro', { force: true, timeout: 2000 });
+  await page.waitForSelector('.intro', { state: 'hidden' });
+  await page.click('.pause');
+  assert.equal(
+    await page
+      .locator('.marquee ul')
+      .first()
+      .evaluate((e) => getComputedStyle(e).animationPlayState),
+    'paused',
+  );
+  await page.click('.pause');
+  assert.equal(
+    await page
+      .locator('.marquee ul')
+      .first()
+      .evaluate((e) => getComputedStyle(e).animationPlayState),
+    'running',
+  );
+  await page
+    .locator('.manifesto')
+    .evaluate((e) => e.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await page.waitForFunction(
+    () => getComputedStyle(document.querySelector('.manifesto em')).opacity > 0.9,
+  );
+  assert.ok(
+    await page.evaluate(() => document.querySelector('.progress').style.transform !== 'scaleX(0)'),
+  );
+  assert.ok(await page.isHidden('.intro'));
+  await context.close();
+  console.log(engine, 'API, cache, fallback, filtros, links, movimento OK');
+}
+
+(async () => {
+  const executablePath = engine === 'chromium' ? process.env.CHROME_PATH : undefined;
+  const browser = await playwright[engine].launch({ executablePath });
+  try {
+    await run(browser);
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

@@ -1,0 +1,206 @@
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  animation: curtain 1.35s var(--ease) forwards;
+}
+.intro img {
+  animation: focus 0.85s var(--ease) both;
+}
+.intro span {
+  position: absolute;
+  bottom: 6%;
+  right: 7%;
+  color: var(--gold);
+}
+@keyframes curtain {
+  0%,
+  40% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes focus {
+  from {
+    transform: scale(0.68);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    clip-path: inset(0 0 95%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-12%);
+  }
+}
+@keyframes flow {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes words {
+  0% {
+    transform: translateY(0.6em) scale(0.92);
+    opacity: 0.15;
+    clip-path: inset(0 0 90%);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+    clip-path: inset(-20%);
+  }
+}
+@keyframes gold {
+  from {
+    color: white;
+  }
+  to {
+    color: var(--gold);
+  }
+}
+@keyframes depth {
+  to {
+    transform: translateY(14%);
+  }
+}
+.marquee ul[aria-hidden='true'] {
+  display: none;
+}
+a:hover,
+.filters button:hover:not([aria-pressed='true']) {
+  color: var(--gold);
+}
+.btn:hover,
+.icon:hover,
+.card:hover,
+.card:active,
+.filters button:hover {
+  border-color: #fbbd24aa;
+  box-shadow: 0 6px 32px #fbbd2412;
+}
+.btn:hover,
+.skill:active,
+.icon:active {
+  background: var(--gold);
+  color: var(--ink);
+}
+.primary:hover {
+  background: #ffcf53;
+}
+.skill:active :is(.by, p, .tech, svg) {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
+  a,
+  button,
+  .card,
+  .card-head > svg,
+  .networks svg {
+    transition:
+      transform 0.26s var(--ease),
+      background-color 0.25s,
+      color 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
+  }
+  :is(.skill, .networks a):hover svg:last-child {
+    transform: translate(4px, -4px);
+  }
+  .enter h1 span,
+  .enter .lead > p,
+  .enter .actions {
+    animation: lift 0.66s 0.54s var(--ease) both;
+  }
+  .enter h1 span + span,
+  .enter .bio {
+    animation-delay: 0.65s;
+  }
+  .enter .actions {
+    animation-delay: 0.73s;
+  }
+  .enter .portrait {
+    animation: focus 0.8s 0.5s var(--ease) both;
+  }
+  .ready [data-reveal]:not(.seen):not(:focus-within) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  .ready [data-reveal] {
+    transition:
+      opacity 0.75s var(--ease),
+      translate 0.75s var(--ease),
+      transform 0.25s var(--ease),
+      border-color 0.25s,
+      box-shadow 0.25s,
+      color 0.25s;
+  }
+  .grid [data-reveal]:nth-child(even) {
+    transition-delay: 0.085s, 0.085s, 0s, 0s, 0s, 0s;
+  }
+  .ready .marquee {
+    display: flex;
+    mask-image: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+  }
+  .ready .marquee ul {
+    display: flex;
+    flex: none;
+    flex-wrap: nowrap;
+    padding-right: 4rem;
+    animation: flow 36s linear infinite;
+  }
+  .ready .marquee.paused ul,
+  .ready .marquee:hover ul {
+    animation-play-state: paused;
+  }
+  @supports (animation-timeline: view()) {
+    .manifesto {
+      view-timeline-name: --quote;
+    }
+    .manifesto h2 > * {
+      animation: words linear both;
+      animation-timeline: --quote;
+      animation-range: entry 0% cover 38%;
+    }
+    .manifesto span + span {
+      animation-range: cover 12% cover 43%;
+    }
+    .manifesto em {
+      animation:
+        words linear both,
+        gold linear both;
+      animation-timeline: --quote;
+      animation-range:
+        cover 20% cover 49%,
+        cover 30% cover 47%;
+    }
+    .wave {
+      animation: depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
