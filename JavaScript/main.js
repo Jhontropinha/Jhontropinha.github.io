@@ -22,7 +22,7 @@ function projectCard(p) {
   const repo = p.repo && github + '/' + p.repo;
   return `<article class="card" data-reveal data-category="${p.category}" id="${p.repo || p.image}">
  <div class="cover"><img src="${image}.webp" ${sizes} alt="${p.alt}" width="960" height="540" loading="lazy"></div>
- <div class="tag">${p.category} / ${p.status}${!repo && p.version ? ' · ' + p.version : ''}</div>
+ <div class="tag">${[p.category, p.status].filter(Boolean).join(' / ')}${!repo && p.version ? ' · ' + p.version : ''}</div>
  <div class="card-head"><h3>${p.name}</h3>${repo ? `<div class="star">${icon('star')}<span>${p.stars}</span><span class="sr">estrelas</span></div>` : ''}</div>
  <p>${p.description}</p>
  <div class="tech">${p.tech.join(' · ')}${p.collaborator ? ` · Por Jonatha Maicon e <a href="${p.collaborator.url}" ${external}>${p.collaborator.name}</a>` : ''}</div>

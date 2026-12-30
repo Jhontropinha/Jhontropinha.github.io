@@ -68,8 +68,7 @@ export const projects = [
     image: 'reconecta-ia',
     imageWidth: 1280,
     alt: 'Reconecta IA com as telas de entrada e de doação de equipamentos em dois celulares',
-    category: 'UX/UI',
-    status: 'Protótipo',
+    category: 'Protótipo',
     description:
       'O protótipo aproxima quem tem equipamentos sem uso de instituições e comunidades que precisam deles. A proposta une sustentabilidade e inclusão digital.',
     tech: ['Figma'],

@@ -132,9 +132,10 @@ async function run(browser) {
     assert.equal(await page.locator('.projects article:visible').count(), 2);
     await page.click('.filters button:text("Web")');
     assert.equal(await page.locator('.projects article:visible').count(), 3);
-    await page.click('.filters button:text("UX/UI")');
+    await page.click('.filters button:text("Protótipo")');
     const prototype = page.locator('.projects article:visible');
     assert.equal(await prototype.locator('h3').textContent(), 'Reconecta IA');
+    assert.equal(await prototype.locator('.tag').textContent(), 'Protótipo');
     assert.match(await prototype.innerText(), /Jonatha Maicon e Luiz Braga/);
     assert.doesNotMatch(await prototype.innerText(), /undefined/);
     assert.equal(
