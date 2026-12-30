@@ -19,7 +19,7 @@ export const projects = [
     alt: 'Menu do AI Empire em uma garagem ilustrada em pixel art',
     category: 'Jogos',
     status: 'Demo',
-    version: 'v0.4.0',
+    version: 'V.0.5.0',
     description:
       'Um simulador de gestão em que você começa numa garagem e constrói uma empresa de inteligência artificial.',
     tech: ['JavaScript', 'CSS', 'Vercel'],
