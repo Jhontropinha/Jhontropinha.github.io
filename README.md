@@ -25,7 +25,7 @@ HTML5, CSS, JavaScript modular, SVG, Manrope, Lucide, Simple Icons e API REST do
 
 ## Animações
 
-A introdução com o monograma JM pode ser pulada. A rolagem revela títulos e cartões, move as linhas de fundo e transforma a frase “O futuro da IA é Glorioso!”. Os controles reagem ao ponteiro e a faixa de tecnologias pode ser pausada. A página respeita a preferência por movimento reduzido.
+A introdução com o monograma JM pode ser pulada. No computador e no celular, títulos, parágrafos e cartões deslizam da direita em sequência ao entrar na tela, em uma adaptação do efeito Slide do [Cask 3](https://chariz.com/get/cask-3). A rolagem também move as linhas de fundo e transforma a frase “O futuro da IA é Glorioso!”. Os controles reagem ao ponteiro e a faixa de tecnologias pode ser pausada. A página respeita a preferência por movimento reduzido.
 
 ## Estrutura
 

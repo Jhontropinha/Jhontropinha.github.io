@@ -686,3 +686,7 @@ footer a {
 .heading > div {
   min-width: 0;
 }
+
+main {
+  overflow-x: clip;
+}

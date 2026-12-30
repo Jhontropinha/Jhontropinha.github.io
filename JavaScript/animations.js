@@ -17,17 +17,25 @@ export function motion() {
     addEventListener('keydown', finish, { once: true });
     addEventListener('scroll', finish, { once: true, passive: true });
   }
+  // Cada item volta a deslizar quando reaparece, nos dois sentidos da rolagem.
   const observer = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries)
-        if (entry.isIntersecting) {
-          entry.target.classList.add('seen');
-          observer.unobserve(entry.target);
+      let order = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          target.style.setProperty('--delay', Math.min(order++, 4) * 55 + 'ms');
         }
+        target.classList.toggle('slide', isIntersecting);
+      }
     },
-    { rootMargin: '0px 0px -3%' },
+    {
+      // A margem lateral mantém o item observado durante o deslocamento de uma largura.
+      rootMargin: '-64px 100% 0px',
+    },
   );
-  document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+  document
+    .querySelectorAll('[data-reveal], .networks a, .own .links')
+    .forEach((el) => observer.observe(el));
   document.body.classList.add('ready');
 
   const track = document.querySelector('.marquee ul');

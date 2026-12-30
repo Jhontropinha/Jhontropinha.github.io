@@ -195,6 +195,54 @@ async function run(browser) {
   await page.goto(base + '?motion');
   await page.click('.intro', { force: true, timeout: 2000 });
   await page.waitForSelector('.intro', { state: 'hidden' });
+  // Verifica o deslocamento real, a ordem, a reentrada e a preferência de movimento.
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const projects = page.locator('#projetos');
+    for (const away of ['#inicio', '#contato']) {
+      await page.locator(away).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+      await page.waitForSelector('#projetos h2.slide', { state: 'detached' });
+      await projects.evaluate((e) => {
+        // Captura o meio da animação mesmo quando o navegador de teste está sob carga.
+        e.querySelector('h2').addEventListener(
+          'animationstart',
+          (event) => {
+            const animation = event.target.getAnimations().find((a) => a.animationName === 'cask-slide');
+            animation.pause();
+            animation.currentTime = 300;
+          },
+          { once: true },
+        );
+        e.scrollIntoView({ behavior: 'instant' });
+      });
+      await page.waitForSelector('#projetos h2.slide', { state: 'attached' });
+      const delays = await projects.evaluate((e) =>
+        [...e.querySelectorAll('.slide')]
+          .slice(0, 3)
+          .map((el) => parseFloat(getComputedStyle(el).animationDelay)),
+      );
+      assert.ok(delays[2] > delays[1] && delays[1] > delays[0]);
+      const name = await projects.locator('h2').evaluate((el) => getComputedStyle(el).animationName);
+      assert.equal(name, 'cask-slide');
+      await page.waitForFunction(
+        () => parseFloat(getComputedStyle(document.querySelector('#projetos h2')).translate) > 0,
+        null,
+        { timeout: 5000 },
+      );
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      await projects.locator('h2').evaluate((el) => el.getAnimations().forEach((a) => a.finish()));
+      await page.waitForFunction(
+        () => getComputedStyle(document.querySelector('#projetos h2')).translate === 'none',
+      );
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(
+      await projects.locator('h2').evaluate((el) => getComputedStyle(el).animationName),
+      'none',
+    );
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  }
   await page.click('.pause');
   assert.equal(
     await page
