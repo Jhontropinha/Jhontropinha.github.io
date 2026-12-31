@@ -1,4 +1,4 @@
-import { projects, skills, allowed } from './portfolio.js';
+import { projects, skills, allowed } from './portfolio.js?rev=ai050';
 
 const selected = [...projects, ...skills.filter((s) => !s.owner)].filter((item) => item.repo);
 const count = (value) => Number.isSafeInteger(value) && value >= 0;

@@ -15,11 +15,12 @@ export function allowed(name) {
 export const projects = [
   {
     name: 'AI Empire',
-    image: 'game',
+    id: 'game',
+    image: 'game-050',
     alt: 'Menu do AI Empire em uma garagem ilustrada em pixel art',
     category: 'Jogos',
     status: 'Demo',
-    version: 'V.0.5.0',
+    version: 'V0.5.0',
     description:
       'Um simulador de gestão em que você começa numa garagem e constrói uma empresa de inteligência artificial.',
     tech: ['JavaScript', 'CSS', 'Vercel'],

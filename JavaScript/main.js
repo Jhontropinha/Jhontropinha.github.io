@@ -1,5 +1,5 @@
-import { projects, skills, technologies } from './portfolio.js';
-import { updateGithub } from './github-api.js';
+import { projects, skills, technologies } from './portfolio.js?rev=ai050';
+import { updateGithub } from './github-api.js?rev=ai050';
 import { motion } from './animations.js';
 import { navigation } from './navigation.js';
 
@@ -20,7 +20,7 @@ function projectCard(p) {
       ? ''
       : `srcset="${image}-640.webp 640w, ${image}.webp ${p.imageWidth || 1050}w" sizes="(max-width: 45rem) 88vw, (max-width: 100rem) 43vw, 680px"`;
   const repo = p.repo && github + '/' + p.repo;
-  return `<article class="card" data-reveal data-category="${p.category}" id="${p.repo || p.image}">
+  return `<article class="card" data-reveal data-category="${p.category}" id="${p.id || p.repo || p.image}">
  <div class="cover"><img src="${image}.webp" ${sizes} alt="${p.alt}" width="960" height="540" loading="lazy"></div>
  <div class="tag">${[p.category, p.status].filter(Boolean).join(' / ')}${!repo && p.version ? ' · ' + p.version : ''}</div>
  <div class="card-head"><h3>${p.name}</h3>${repo ? `<div class="star">${icon('star')}<span>${p.stars}</span><span class="sr">estrelas</span></div>` : ''}</div>
