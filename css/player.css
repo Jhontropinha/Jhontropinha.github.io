@@ -1,0 +1,114 @@
+.player {
+  display: flex;
+  align-items: center;
+  gap: 3.5%;
+  width: min(100%, 25rem);
+  margin-top: 1.6rem;
+  padding: 0.65rem 0.9rem 0.65rem 0.65rem;
+  border-radius: 1.55rem;
+  border: 1px solid #ffffff24;
+  background: linear-gradient(120deg, #303644c9, #1c1d22db 65%, #17191dea);
+  backdrop-filter: blur(18px) saturate(125%);
+  box-shadow:
+    inset 0 1px 1px #ffffff14,
+    inset 0 -2px 6px #ffffff08,
+    0 6px 20px #0003;
+  text-align: left;
+  container-type: inline-size;
+}
+.player img {
+  width: 22%;
+  height: auto;
+  border-radius: 17%;
+}
+.track {
+  flex: 1;
+  min-width: 0;
+  color: #c3c6ce;
+  line-height: 1.35;
+  font-size: clamp(0.74rem, 3.63cqw, 0.9rem);
+}
+.track strong {
+  color: white;
+  font-weight: 800;
+  margin-right: 0.25em;
+}
+.timeline {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: clamp(26px, 8cqw, 34px);
+}
+.timeline:before {
+  content: '';
+  height: 65%;
+  mask: url(../assets/images/portfolio/waveform.svg) center/100% 100% no-repeat;
+  background: linear-gradient(90deg, #ffe2b5 var(--played, 11.5%), #ffffff63 0);
+}
+.timeline input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  opacity: 0;
+}
+.timeline:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88em;
+  font-variant-numeric: tabular-nums;
+}
+.player button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: max(44px, 16%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #fff, #e7e5e2);
+  color: #090909;
+}
+.player button:before {
+  content: '';
+  border-left: 1em solid;
+  border-block: 0.65em solid transparent;
+  translate: 10% 0;
+}
+.player button.playing:before {
+  border: 0;
+  width: 0.88em;
+  height: 1.25em;
+  translate: none;
+  background: linear-gradient(90deg, currentColor 35%, transparent 35% 65%, currentColor 65%);
+  border-radius: 2px;
+}
+.player button:hover {
+  background: var(--gold);
+}
+.player [role='status']:empty {
+  display: none;
+}
+.player:has([role='status']:not(:empty)) {
+  flex-wrap: wrap;
+}
+.player [role='status'] {
+  width: 100%;
+  font-size: 0.85rem;
+  text-align: center;
+}
+@media (max-width: 45rem) {
+  .player {
+    margin: 1.2rem auto 0;
+  }
+}
+@media (max-width: 58rem), (max-height: 800px) {
+  .player {
+    margin-top: 1rem;
+  }
+}

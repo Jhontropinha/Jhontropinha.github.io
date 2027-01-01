@@ -18,6 +18,7 @@ HTML5, CSS, JavaScript modular, SVG, Manrope, Lucide, Simple Icons e API REST do
 ## Funcionalidades
 
 - Navegação por seções, teclado e menu móvel.
+- Player de “Hope To See You Again”, de Antent, com capa do [Apple Music](https://music.apple.com/us/album/hope-to-see-you-again/1667411281?i=1667411282). A faixa começa e se repete em 0:17. Se o navegador bloquear o som automático, o primeiro clique inicia a reprodução.
 - Projetos com filtros, demonstrações e vídeos.
 - Skills autorais e de terceiros em seções distintas.
 - Dados públicos do GitHub com cache de seis horas, seleção local e fallback em caso de falha.
