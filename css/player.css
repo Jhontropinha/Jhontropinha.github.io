@@ -6,7 +6,7 @@
   margin-top: 1.6rem;
   padding: 0.65rem 0.9rem 0.65rem 0.65rem;
   border-radius: 1.55rem;
-  border: 1px solid #ffffff24;
+  border: 1px solid var(--gold);
   background: linear-gradient(120deg, #303644c9, #1c1d22db 65%, #17191dea);
   backdrop-filter: blur(18px) saturate(125%);
   box-shadow:
@@ -43,7 +43,7 @@
   content: '';
   height: 65%;
   mask: url(../assets/images/portfolio/waveform.svg) center/100% 100% no-repeat;
-  background: linear-gradient(90deg, #ffe2b5 var(--played, 11.5%), #ffffff63 0);
+  background: linear-gradient(90deg, var(--gold) var(--played, 11.5%), #ffffff63 0);
 }
 .timeline input {
   position: absolute;
